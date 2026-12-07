@@ -1,0 +1,60 @@
+Checker for GSI-R-0022.  Python 3.15.0
+[0] SHA256SUMS
+  4 files match their digests (check.out excluded)
+[1] the groups of order 100 (presentations, relations, automorphisms)  [0.0 s]
+  H3 (z acts as the scalar 2: Iiams' G16, SmallGroup(100,11))
+    order 100, associative; element orders [(1, 1), (2, 25), (4, 50), (5, 24)]; centre of order 1
+    automorphisms: 12000 (all images of x, y, z checked), acting on E through 480 pairs (A, j), each from [25] automorphisms; holomorph of order 1200000
+  H4 (z acts as diag(2,3): Iiams' G13, SmallGroup(100,12))
+    order 100, associative; element orders [(1, 1), (2, 25), (4, 50), (5, 24)]; centre of order 1
+    automorphisms: 800 (all images of x, y, z checked), acting on E through 32 pairs (A, j), each from [25] automorphisms; holomorph of order 80000
+[2] the class representatives  [0.1 s]
+  coset sizes of E allowed by the linear characters (sum 45, |chi(D)|^2 = 25): 12 vectors, 3 up to rotation: [(8, 11, 12, 14), (8, 14, 12, 11), (10, 10, 10, 15)]
+  H3: 16 listed sets (data/classes_100_11.txt)
+    all 16 are (100,45,20) difference sets
+    shape: after left translation the cosets of E = <x,y> have 15, 10, 10, 10 points; in every piece (the complement for the 15-point piece) |chi|^2 is 5 on 4 characters of each of 3 of the 6 lines of characters and 5phi^2, 5phi^-2 (phi: golden ratio) on two characters each of the other 3: 16 sets of the 16
+    pairwise inequivalent, twice: (i) the 16 normal forms are distinct; (ii) brute force over all 1200000 pairs (g, phi) finds no map between any two of the 44 pairs of sets with equal stabiliser order (sets with different stabiliser orders are inequivalent at once)
+    stabiliser orders (of the 1200000-element holomorph) by normal form and by brute force, identical: {1: 8, 2: 2, 3: 6}
+    the 16 classes contain 13200000 difference sets in all (sum of holomorph order / stabiliser order)
+    control: for 12 random copies g.phi(D) the normal form is unchanged and the brute-force counter finds exactly |Stab| maps from D to the copy
+  H4: 46 listed sets (data/classes_100_12.txt)
+    all 46 are (100,45,20) difference sets
+    shape: after left translation the cosets of E = <x,y> have 15, 10, 10, 10 points; in every piece (the complement for the 15-point piece) |chi|^2 is 5 on 4 characters of each of 3 of the 6 lines of characters and 5phi^2, 5phi^-2 (phi: golden ratio) on two characters each of the other 3: 46 sets of the 46
+    pairwise inequivalent, twice: (i) the 46 normal forms are distinct; (ii) brute force over all 80000 pairs (g, phi) finds no map between any two of the 947 pairs of sets with equal stabiliser order (sets with different stabiliser orders are inequivalent at once)
+    stabiliser orders (of the 80000-element holomorph) by normal form and by brute force, identical: {1: 44, 2: 2}
+    the 46 classes contain 3600000 difference sets in all (sum of holomorph order / stabiliser order)
+    control: for 12 random copies g.phi(D) the normal form is unchanged and the brute-force counter finds exactly |Stab| maps from D to the copy
+[3] published sets (Jorgensen-Klin 2003, Table 8.2)  [7.4 s]
+    H3 gamma1      45 elements: (100,45,20) difference set in H3, class 3 of 16
+    H4 gamma1p     45 elements: (100,45,20) difference set in H4, class 24 of 46
+    H3 delta1      45 elements (with the identity added): (100,45,20) difference set in H3, class 9 of 16
+    H4 delta1p     45 elements (with the identity added): (100,45,20) difference set in H4, class 18 of 46
+    H4 gamma2      45 elements: (100,45,20) difference set in H4, class 5 of 46
+    H4 delta2      45 elements (with the identity added): (100,45,20) difference set in H4, class 38 of 46
+    H3 gamma3      45 elements: (100,45,20) difference set in H3, class 4 of 16
+    H3 delta3      45 elements (with the identity added): (100,45,20) difference set in H3, class 10 of 16
+    in H3 the four published sets lie in four different classes: [3, 4, 9, 10]
+    in H4 the four published sets lie in four different classes: [5, 18, 24, 38]
+[4] the four groups below order 100 left open by DifSets  [7.5 s]
+  SmallGroup(70,1) = C7 x D10
+    order 70, associative; element orders {1: 1, 2: 5, 5: 4, 7: 6, 14: 30, 35: 24}; (v,k,lambda) = (70, 24, 8), n = 16, k(k-1) = 552 = lambda(v-1); complement (70,46,30)
+    |Aut| = 120 (exhaustive over images of the generators)
+  SmallGroup(75,2) = (C5 x C5) : C3
+    order 75, associative; element orders {1: 1, 3: 50, 5: 24}; (v,k,lambda) = (75, 37, 18), n = 19, k(k-1) = 1332 = lambda(v-1); complement (75,38,19)
+    |Aut| = 1200 (exhaustive over images of the generators)
+  SmallGroup(78,1) = C13 : C6
+    order 78, associative; element orders {1: 1, 2: 13, 3: 26, 6: 26, 13: 12}; (v,k,lambda) = (78, 22, 6), n = 16, k(k-1) = 462 = lambda(v-1); complement (78,56,40)
+    |Aut| = 156 (exhaustive over images of the generators)
+  SmallGroup(78,2) = C2 x (C13 : C3)
+    order 78, associative; element orders {1: 1, 2: 1, 3: 26, 6: 26, 13: 12, 26: 12}; (v,k,lambda) = (78, 22, 6), n = 16, k(k-1) = 462 = lambda(v-1); complement (78,56,40)
+    |Aut| = 156 (exhaustive over images of the generators)
+    75/2 on G/E = C3 (cosets of E = C5 x C5, entries 0..25): 6 admissible images [(10, 12, 15), (10, 15, 12), (12, 10, 15), (12, 15, 10), (15, 10, 12), (15, 12, 10)]; 2 class(es) under translation, 1 under translation and the 2 induced automorphism(s) of C3
+    78/1 on G/<x> = C6 (cosets of C13, entries 0..13, positions in z-order): 18 admissible images, 3 class(es) under translation (representatives [(1, 3, 5, 5, 3, 5), (1, 5, 3, 5, 5, 3), (3, 3, 3, 3, 3, 7)]), 3 with the 1 induced automorphism(s)
+    78/2 on G/<x> = C6 (cosets of C13, entries 0..13, positions in z-order): 18 admissible images, 3 class(es) under translation (representatives [(1, 5, 3, 3, 5, 5), (1, 5, 5, 5, 3, 3), (3, 3, 3, 3, 3, 7)]), 3 with the 1 induced automorphism(s)
+    70/1 on G/<r> = C14 (cosets of C5, entries 0..5): 700 admissible images; 50 classes under translation; 11 under translation and the 6 induced automorphisms (multiplications of C7 by its units)
+      class sizes under translation and induced automorphisms: [28, 28, 28, 28, 84, 84, 84, 84, 84, 84, 84]
+    70/1 on G/<a> = D10 (cosets of C7, entries 0..7): 10 admissible images, all with sorted entries [(2, 2, 2, 2, 2, 2, 2, 2, 2, 6)], i.e. X = 2 D10 + 4 g; 1 class under translation; induced automorphism group of order 20
+[5] conclusion  [8.9 s]
+  verified here: the 62 listed sets and the 8 published sets are (100,45,20) difference sets; the 16 and the 46 listed classes are pairwise inequivalent; the groups, the automorphism groups and the images on quotients of the four groups below order 100 are as stated.
+  NOT reproduced here: that no further class of (100,45,20) difference sets exists in the two groups, that none exists in the other two groups of order 100 treated, and that no image of the four groups below order 100 lifts to a difference set.
+total 8.9 s, ALL CHECKS PASSED
