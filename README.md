@@ -15,7 +15,45 @@ SmallGroup(100,3) and (100,10) have no (100, 45, 20) difference set, SmallGroup(
 
 | Path | What it checks | Command | Time |
 |---|---|---|---|
+| `lean/` | the 62 class representatives and the eight sets of Jørgensen and Klin in Lean 4: the group laws of (ℤ/n)² ⋊ ℤ/m; each set a (100, 45, 20) difference set; no two representatives equivalent; the class of each set of Jørgensen and Klin | `lake build` | 1 min |
 | `checks/gsi-r-0022/check.py` | the digests; the groups of order 100, 100, 70, 75, 78 and 78 from presentations, with their automorphism groups; the 62 listed sets as difference sets, their pairwise inequivalence, twice, and their stabilisers; the eight sets of Table 8.2 of Jørgensen and Klin; every admissible image on the quotients of the four small groups | `python3 check.py` | 6.5 s |
+
+## The Lean proofs
+
+```lean
+theorem classes11 (i : Nat) (hi : i < 16) : IsDS H₃ 100 45 20 (cls11 i)
+theorem classes12 (i : Nat) (hi : i < 46) : IsDS H₄ 100 45 20 (cls12 i)
+
+theorem classes11_inequivalent (i j : Nat) (hi : i < 16) (hj : j < 16) (hij : i ≠ j) :
+    ¬ Equivalent H₃ (cls11 i) (cls11 j)
+theorem classes12_inequivalent (i j : Nat) (hi : i < 46) (hj : j < 46) (hij : i ≠ j) :
+    ¬ Equivalent H₄ (cls12 i) (cls12 j)
+
+theorem jk3_classes (i : Nat) (hi : i < 4) : Equivalent H₃ (cls11 (jk3Class i)) (jk3 i)
+theorem jk4_classes (i : Nat) (hi : i < 4) : Equivalent H₄ (cls12 (jk4Class i)) (jk4 i)
+```
+
+`H₃` and `H₄` are (ℤ/5)² ⋊ ℤ/4 with z x z⁻¹ = x² and z y z⁻¹ = y², resp. y³; `cls11 i` and
+`cls12 i` are the representatives of the data files, counted from 0; `jk3 i` and `jk4 i` are the
+sets of Jørgensen and Klin. `IsDS` and `Equivalent` (E = g φ(D) with φ an automorphism) are the
+definitions above, stated in [`Basic.lean`](lean/DifferenceSets/Basic.lean). The sets of Jørgensen
+and Klin are also proved to be difference sets and pairwise inequivalent in each group. The proofs
+are described in [`docs/proofs.md`](docs/proofs.md).
+
+| File | Content |
+|---|---|
+| `Basic.lean` | the groups (ℤ/n)² ⋊ ℤ/m and their group laws; difference sets, automorphisms, equivalence |
+| `Check.lean` | a Boolean test the kernel evaluates, with a proof that it implies `IsDS` |
+| `Profile.lean` | an invariant of equivalence and its proof; its computation |
+| `Maps.lean` | automorphisms given by the images of x, y, z, and a test for E = g φ(D) |
+| `Groups.lean` | H₃ and H₄; their relations and normal form |
+| `Classes11.lean`, `Classes12.lean` | the 16 and the 46 classes |
+| `JorgensenKlin.lean` | the eight sets of Table 8.2 |
+| `Data.lean` | the sets, profiles and equivalences, written by `lean/scripts/data.py` |
+
+The proofs use core Lean 4.35.0 and nothing else: no Mathlib, no `sorry`, no `native_decide`. The
+checks of the sets are run by the kernel with `decide +kernel`. Every main theorem depends only on
+the axioms `propext`, `Classical.choice` and `Quot.sound`; `lake build` prints the list for each.
 
 ## The checker
 
@@ -31,9 +69,10 @@ Python 3.15.0.
 - That the exhaustive computations are free of error. The files verify the sets and the images, not
   the absence of further classes, of difference sets in SmallGroup(100,3) and (100,10), or of lifts
   in the four small groups. These are computations of GSI's discovery engine that are not published;
-  separately written verifiers agree. No one outside the lab has reviewed them.
-- That the groups H₃ and H₄ built by `check.py` are SmallGroup(100,11) and (100,12) is stated by
-  Jørgensen and Klin. The ids of the four small groups and of (100,3) and (100,10) rest on GAP's
+  separately written verifiers agree. No one outside the lab has reviewed them. The Lean proofs
+  cover the 62 representatives and the eight sets of Jørgensen and Klin only.
+- That the groups H₃ and H₄ built by `check.py` and by the Lean proofs are SmallGroup(100,11) and
+  (100,12) is stated by Jørgensen and Klin. The ids of the four small groups and of (100,3) and (100,10) rest on GAP's
   `IdGroup` as run in the lab, which `check.py` cannot repeat.
 - The work of Iiams, Liebler, McFarland, AbuGhneim, Smith, Vučičić and Golemac was read only as
   cited in other papers or by abstract. No set of theirs was compared with the classes here, except
@@ -42,7 +81,6 @@ Python 3.15.0.
   (searches of 6 December 2026). The cases of Remark 4.4 of Schmidt with p ≥ 13 stay open.
 - The 22 abelian groups of order below 100 for which DifSets has no result are not treated.
 - The discovery engine that found these results is not published.
-- Lean 4 proofs are in preparation.
 
 ## Citation
 

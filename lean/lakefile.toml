@@ -1,0 +1,5 @@
+name = "DifferenceSets"
+defaultTargets = ["DifferenceSets"]
+
+[[lean_lib]]
+name = "DifferenceSets"
