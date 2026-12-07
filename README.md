@@ -1,6 +1,6 @@
 # Difference sets in small groups
 
-Checker and data for [GSI-R-0022](https://generalised.si/research/difference-sets-groups-of-order-100):
+Lean proofs, checker and data for [GSI-R-0022](https://generalised.si/research/difference-sets-groups-of-order-100):
 the four non-abelian groups below order 100 that DifSets left open contain no difference set, and
 (100, 45, 20) difference sets form exactly 16 and 46 classes in two groups of order 100 and none in
 two others.
@@ -16,7 +16,7 @@ SmallGroup(100,3) and (100,10) have no (100, 45, 20) difference set, SmallGroup(
 | Path | What it checks | Command | Time |
 |---|---|---|---|
 | `lean/` | the 62 class representatives and the eight sets of Jørgensen and Klin in Lean 4: the group laws of (ℤ/n)² ⋊ ℤ/m; each set a (100, 45, 20) difference set; no two representatives equivalent; the class of each set of Jørgensen and Klin | `lake build` | 1 min |
-| `checks/gsi-r-0022/check.py` | the digests; the groups of order 100, 100, 70, 75, 78 and 78 from presentations, with their automorphism groups; the 62 listed sets as difference sets, their pairwise inequivalence, twice, and their stabilisers; the eight sets of Table 8.2 of Jørgensen and Klin; every admissible image on the quotients of the four small groups | `python3 check.py` | 6.5 s |
+| `checks/gsi-r-0022/check.py` | the digests; the groups of order 100, 100, 70, 75, 78 and 78 from presentations, with their automorphism groups; the 62 listed sets as difference sets, their pairwise inequivalence, twice, and their stabilisers; the eight sets of Table 8.2 of Jørgensen and Klin; every admissible image on the quotients of the four small groups | `python3 check.py` | 9 s |
 
 ## The Lean proofs
 
