@@ -78,7 +78,7 @@ Python 3.15.0.
   cited in other papers or by abstract. No set of theirs was compared with the classes here, except
   the eight of Jørgensen and Klin.
 - No earlier decision of the four groups and no earlier count of classes at order 100 was found
-  (searches of 6 December 2026). The cases of Remark 4.4 of Schmidt with p ≥ 13 stay open.
+  (searches of 7 December 2026). The cases of Remark 4.4 of Schmidt with p ≥ 13 stay open.
 - The 22 abelian groups of order below 100 for which DifSets has no result are not treated.
 - The discovery engine that found these results is not published.
 
